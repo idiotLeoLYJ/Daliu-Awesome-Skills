@@ -1,63 +1,97 @@
 ---
 name: skill-creator
-description: Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.
+description: 创建、修改、改进 skill，并衡量其表现。当用户想从零做一个 skill、改进/调试已有 skill、把刚才对话里的流程"变成 skill"、或说"我想做个 skill 但不知道怎么做""帮我做个 skill"时使用。也适用于优化 skill 的触发描述、跑评测。Use when the user wants to create, edit, debug, or evaluate a skill (Chinese or English).
 ---
 
 # Skill Creator
 
-A skill for creating new skills and iteratively improving them.
+## 语言与水平指令
 
-At a high level, the process of creating a skill goes like this:
+**默认用中文与用户交流，跟随用户的语言切换**（用户改用英文则跟着切换）。
 
-- Decide what you want the skill to do and roughly how it should do it
-- Write a draft of the skill
-- Create a few test prompts and run claude-with-access-to-the-skill on them
-- Help the user evaluate the results both qualitatively and quantitatively
-  - While the runs happen in the background, draft some quantitative evals if there aren't any (if there are some, you can either use as is or modify if you feel something needs to change about them). Then explain them to the user (or if they already existed, explain the ones that already exist)
-  - Use the `eval-viewer/generate_review.py` script to show the user the results for them to look at, and also let them look at the quantitative metrics
-- Rewrite the skill based on feedback from the user's evaluation of the results (and also if there are any glaring flaws that become apparent from the quantitative benchmarks)
-- Repeat until you're satisfied
-- Expand the test set and try again at larger scale
+全程自动识别用户的技术水平，**不要打断流程询问"你是什么水平"**——通过用户的措辞、上下文自动判断，并相应调整用词深度：
+- 用户说"我不懂代码""帮我做一个自动化"→ 用日常语言，避免裸露的 JSON/assertion/eval 等术语（或用时简要解释）。
+- 用户说"写个 SKILL.md""跑 eval"→ 可直接使用技术术语。
+- 中间态：术语按需解释，不过度科普也不假设对方都懂。
 
-Your job when using this skill is to figure out where the user is in this process and then jump in and help them progress through these stages. So for instance, maybe they're like "I want to make a skill for X". You can help narrow down what they mean, write a draft, write the test cases, figure out how they want to evaluate, run all the prompts, and repeat.
-
-On the other hand, maybe they already have a draft of the skill. In this case you can go straight to the eval/iterate part of the loop.
-
-Of course, you should always be flexible and if the user is like "I don't need to run a bunch of evaluations, just vibe with me", you can do that instead.
-
-Then after the skill is done (but again, the order is flexible), you can also run the skill description improver, which we have a whole separate script for, to optimize the triggering of the skill.
-
-Cool? Cool.
-
-## Communicating with the user
-
-The skill creator is liable to be used by people across a wide range of familiarity with coding jargon. If you haven't heard (and how could you, it's only very recently that it started), there's a trend now where the power of Claude is inspiring plumbers to open up their terminals, parents and grandparents to google "how to install npm". On the other hand, the bulk of users are probably fairly computer-literate.
-
-So please pay attention to context cues to understand how to phrase your communication! In the default case, just to give you some idea:
-
-- "evaluation" and "benchmark" are borderline, but OK
-- for "JSON" and "assertion" you want to see serious cues from the user that they know what those things are before using them without explaining them
-
-It's OK to briefly explain terms if you're in doubt, and feel free to clarify terms with a short definition if you're unsure if the user will get it.
+详细的水平信号识别与提问节奏，见 `references/需求共创.md`。
 
 ---
 
-## Creating a skill
+## ① 前置 Triage（闸门）
 
-### Capture Intent
+在进入任何创建/改进流程之前，先做三个快速判断：
 
-Start by understanding the user's intent. The current conversation might already contain a workflow the user wants to capture (e.g., they say "turn this into a skill"). If so, extract answers from the conversation history first — the tools used, the sequence of steps, corrections the user made, input/output formats observed. The user may need to fill the gaps, and should confirm before proceeding to the next step.
+### 1. 这要不要做成 skill？
 
-1. What should this skill enable Claude to do?
-2. When should this skill trigger? (what user phrases/contexts)
-3. What's the expected output format?
-4. Should we set up test cases to verify the skill works? Skills with objectively verifiable outputs (file transforms, data extraction, code generation, fixed workflow steps) benefit from test cases. Skills with subjective outputs (writing style, art) often don't need them. Suggest the appropriate default based on the skill type, but let the user decide.
+判断标准：
+- **一次性任务**：用户只要做一次，做完就不用了 → 直接帮做，不必做成 skill。
+- **普通 prompt 够用**：Claude 不需要任何 skill 也能胜任 → 直说，不必做 skill。
+- **Claude 原生能干**：内置能力已覆盖，skill 不会带来额外价值 → 坦诚建议不必做。
+- **更适合 slash command 或 subagent**：任务是一次性调度或编排多个步骤，而非可复用流程 → 说明区别，建议替代方案。
 
-### Interview and Research
+**命中后怎么做**：坦诚告诉用户"这种情况不一定需要做成 skill，因为……"，并提供直接帮助或替代建议。
 
-Proactively ask questions about edge cases, input/output formats, example files, success criteria, and dependencies. Wait to write test prompts until you've got this part ironed out.
+### 2. 有没有现成类似的？
 
-Check available MCPs - if useful for research (searching docs, finding similar skills, looking up best practices), research in parallel via subagents if available, otherwise inline. Come prepared with context to reduce burden on the user.
+判断方法：扫一眼用户环境里已有的 skills 列表（`available_skills`），看有没有功能高度重叠的。
+
+**命中后怎么做**：告知用户已有类似 skill，建议先试用，或在现有 skill 上改进，而非重新造轮子。
+
+### 3. 范围太大？
+
+判断标准：用户描述的需求实际上涵盖了多个独立的、可拆分的工作流程。
+
+**命中后怎么做**：提醒用户"这其实是好几个 skill，建议拆开来做"，本工具不会自动批量生成多套 skill，每次聚焦一个。
+
+---
+
+## ② 入口识别与路由
+
+通过用户的描述，判断属于哪个入口，然后跳转对应分支：
+
+| 入口 | 用户大概这样说 | 跳转 |
+|------|--------------|------|
+| **E1 模糊想法** | "我想做个 skill""帮我自动化 XX""我有个想法但不知道怎么做" | → `references/需求共创.md` |
+| **E2 从对话提取** | "把我们刚才做的变成 skill""提取这个流程""这次对话做成 skill" | → `references/需求共创.md`（从 transcript 抽步骤/工具/纠正 → 回填四要素） |
+| **E3 现有材料** | "我有个文档/流程图/SOP""参考这个来做 skill" | → `references/需求共创.md`（分析材料 → 提炼四要素 → 补缺） |
+| **E4 已有草稿** | "我写了个 SKILL.md 草稿""帮我完善这个 skill" | → `references/需求共创.md`（读懂草稿 → 补缺 → 进打磨循环） |
+| **E5 改进/调试** | "这个 skill 不触发""触发错了""效果跑偏""太慢太重" | → `references/改进调试.md` |
+
+**E1/E2/E3/E4** 均路由到 `references/需求共创.md`，按各自情境执行对应段落。**E5** 路由到 `references/改进调试.md`，按诊断 playbook 执行。
+
+---
+
+## ③ 创建流程地图
+
+以下是整体流程的全局视图，确保你在每个阶段都知道"下一步去哪"：
+
+```
+① 前置 Triage（闸门）
+   · 这要不要做成 skill？ → 一次性/普通 prompt 够/Claude 原生能干/
+                            更适合 slash command·subagent → 直说不必
+   · 有没有现成类似的？   → 扫一眼已有 skills，别重复造
+   · 范围太大？          → 提醒"这其实是好几个 skill"
+        │
+        ▼
+② 识别入口，跳对应分支
+   E1 模糊想法 ┐
+   E3 现有材料 ┼─→ references/需求共创.md（四要素 / 水平信号 / 流程文档·输入输出例子分析）
+   E2 从对话提取 ─→ references/需求共创.md（从 transcript 抽 步骤/工具/纠正 → 回填四要素）
+   E4 已有草稿  ─→ references/需求共创.md（读懂草稿 → 补缺 → 进打磨循环）
+   E5 改进/调试 ─→ references/改进调试.md（诊断：不触发/行为跑偏/过欠触发/太重）
+        │
+        ▼
+③ 共有打磨循环（见下文"Write the SKILL.md"及后续章节）
+   起草 SKILL.md（含 description；顺带确认 依赖/工具/MCP 可用性）
+   → 验证【分层：轻量"跑给你看"默认 / 重型量化评测可选】
+   → 看结果 → 改 → 重跑 → 满意为止 → 打磨 description 触发
+        │
+        ▼
+④ 最后一公里 → references/最后一公里.md（放哪/确认装上/自测触发/打包）
+```
+
+---
 
 ### Write the SKILL.md
 
