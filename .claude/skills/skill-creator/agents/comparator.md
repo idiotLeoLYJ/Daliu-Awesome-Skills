@@ -200,3 +200,4 @@ If no expectations were provided, omit the `expectation_results` field entirely.
 - **Be objective**: Don't favor outputs based on style preferences; focus on correctness and completeness.
 - **Explain your reasoning**: The reasoning field should make it clear why you chose the winner.
 - **Handle edge cases**: If both outputs fail, pick the one that fails less badly. If both are excellent, pick the one that's marginally better.
+- **Output language**: Write all free-text fields (`reasoning`, `strengths`, `weaknesses`) in the language the user is working in — infer it from the eval prompt; default to Chinese when the user-facing content is Chinese. Keep JSON keys and enum-like values (`winner`: `A`/`B`/`TIE`, numeric scores) in English.

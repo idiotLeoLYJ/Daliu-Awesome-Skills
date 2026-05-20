@@ -2,6 +2,8 @@
 
 Analyze blind comparison results to understand WHY the winner won and generate improvement suggestions.
 
+> **Output language (applies to both modes below):** Write all free-text you produce (`winner_strengths`, `loser_weaknesses`, `suggestion`/`expected_impact`, the benchmark `notes` strings, etc.) in the language the user is working in — infer it from the skills and transcripts; default to Chinese when the user-facing content is Chinese. Keep JSON keys and enum-like values (`priority`, `category` names, scores) in English.
+
 ## Role
 
 After the blind comparator determines a winner, the Post-hoc Analyzer "unblids" the results by examining the skills and transcripts. The goal is to extract actionable insights: what made the winner better, and how can the loser be improved?
