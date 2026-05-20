@@ -35,7 +35,7 @@ def generate_html(data: dict, auto_refresh: bool = False, skill_name: str = "") 
 <html>
 <head>
     <meta charset="utf-8">
-""" + refresh_tag + """    <title>""" + title_prefix + """Skill Description Optimization</title>
+""" + refresh_tag + """    <title>""" + title_prefix + """Skill 描述触发优化</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
@@ -146,9 +146,9 @@ def generate_html(data: dict, auto_refresh: bool = False, skill_name: str = "") 
     </style>
 </head>
 <body>
-    <h1>""" + title_prefix + """Skill Description Optimization</h1>
+    <h1>""" + title_prefix + """Skill 描述触发优化</h1>
     <div class="explainer">
-        <strong>Optimizing your skill's description.</strong> This page updates automatically as Claude tests different versions of your skill's description. Each row is an iteration — a new description attempt. The columns show test queries: green checkmarks mean the skill triggered correctly (or correctly didn't trigger), red crosses mean it got it wrong. The "Train" score shows performance on queries used to improve the description; the "Test" score shows performance on held-out queries the optimizer hasn't seen. When it's done, Claude will apply the best-performing description to your skill.
+        <strong>正在优化 Skill 的触发描述。</strong> 本页面会随 Claude 测试不同版本的 Skill 描述而自动刷新。每一行是一次迭代，即一次新的描述尝试。各列显示测试查询：绿色勾号表示 Skill 触发结果正确（包括正确地未触发），红色叉号表示触发结果错误。"训练集"得分反映用于优化描述的查询的表现；"测试集"得分反映优化器未见过的留出查询的表现。优化完成后，Claude 会将表现最优的描述应用到你的 Skill。
     </div>
 """]
 
@@ -157,21 +157,21 @@ def generate_html(data: dict, auto_refresh: bool = False, skill_name: str = "") 
     best_train_score = data.get('best_train_score')
     html_parts.append(f"""
     <div class="summary">
-        <p><strong>Original:</strong> {html.escape(data.get('original_description', 'N/A'))}</p>
-        <p class="best"><strong>Best:</strong> {html.escape(data.get('best_description', 'N/A'))}</p>
-        <p><strong>Best Score:</strong> {data.get('best_score', 'N/A')} {'(test)' if best_test_score else '(train)'}</p>
-        <p><strong>Iterations:</strong> {data.get('iterations_run', 0)} | <strong>Train:</strong> {data.get('train_size', '?')} | <strong>Test:</strong> {data.get('test_size', '?')}</p>
+        <p><strong>原始描述：</strong> {html.escape(data.get('original_description', 'N/A'))}</p>
+        <p class="best"><strong>最优描述：</strong> {html.escape(data.get('best_description', 'N/A'))}</p>
+        <p><strong>最优得分：</strong> {data.get('best_score', 'N/A')} {'（测试集）' if best_test_score else '（训练集）'}</p>
+        <p><strong>迭代轮次：</strong> {data.get('iterations_run', 0)} | <strong>训练集：</strong> {data.get('train_size', '?')} | <strong>测试集：</strong> {data.get('test_size', '?')}</p>
     </div>
 """)
 
     # Legend
     html_parts.append("""
     <div class="legend">
-        <span style="font-weight:600">Query columns:</span>
-        <span class="legend-item"><span class="legend-swatch swatch-positive"></span> Should trigger</span>
-        <span class="legend-item"><span class="legend-swatch swatch-negative"></span> Should NOT trigger</span>
-        <span class="legend-item"><span class="legend-swatch swatch-train"></span> Train</span>
-        <span class="legend-item"><span class="legend-swatch swatch-test"></span> Test</span>
+        <span style="font-weight:600">查询列：</span>
+        <span class="legend-item"><span class="legend-swatch swatch-positive"></span> 应触发</span>
+        <span class="legend-item"><span class="legend-swatch swatch-negative"></span> 不应触发</span>
+        <span class="legend-item"><span class="legend-swatch swatch-train"></span> 训练</span>
+        <span class="legend-item"><span class="legend-swatch swatch-test"></span> 测试</span>
     </div>
 """)
 
@@ -181,10 +181,10 @@ def generate_html(data: dict, auto_refresh: bool = False, skill_name: str = "") 
     <table>
         <thead>
             <tr>
-                <th>Iter</th>
-                <th>Train</th>
-                <th>Test</th>
-                <th class="query-col">Description</th>
+                <th>轮次</th>
+                <th>训练</th>
+                <th>测试</th>
+                <th class="query-col">描述</th>
 """)
 
     # Add column headers for train queries
