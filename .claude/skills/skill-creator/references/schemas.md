@@ -2,6 +2,16 @@
 
 This document defines the JSON schemas used by skill-creator.
 
+## 目录
+- [evals.json](#evalsjson) — 一个 skill 的评测用例集
+- [eval_metadata.json](#eval_metadatajson) — 单个测试用例的元数据（重型评测）
+- [grading.json](#gradingjson) — grader 子代理的评分输出
+- [metrics.json](#metricsjson) — 运行子代理的执行指标（可选）
+- [timing.json](#timingjson) — 单次运行的计时
+- [benchmark.json](#benchmarkjson) — aggregate_benchmark.py 的汇总输出（viewer 读取）
+- [comparison.json](#comparisonjson) — 盲评子代理的输出
+- [analysis.json](#analysisjson) — 事后分析子代理的输出
+
 ---
 
 ## evals.json
