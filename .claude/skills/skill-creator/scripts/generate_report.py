@@ -317,7 +317,7 @@ def main():
 
     if args.output:
         Path(args.output).write_text(html_output)
-        print(f"Report written to {args.output}", file=sys.stderr)
+        print(f"报告已写入 {args.output}", file=sys.stderr)
     else:
         print(html_output)
 

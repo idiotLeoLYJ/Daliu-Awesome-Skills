@@ -78,7 +78,7 @@ def load_run_results(benchmark_dir: Path) -> dict:
     elif list(benchmark_dir.glob("eval-*")):
         search_dir = benchmark_dir
     else:
-        print(f"No eval directories found in {benchmark_dir} or {benchmark_dir / 'runs'}")
+        print(f"在 {benchmark_dir} 或 {benchmark_dir / 'runs'} 未找到 eval 目录")
         return {}
 
     results: dict[str, list] = {}
@@ -113,14 +113,14 @@ def load_run_results(benchmark_dir: Path) -> dict:
                 grading_file = run_dir / "grading.json"
 
                 if not grading_file.exists():
-                    print(f"Warning: grading.json not found in {run_dir}")
+                    print(f"警告：{run_dir} 中未找到 grading.json")
                     continue
 
                 try:
                     with open(grading_file) as f:
                         grading = json.load(f)
                 except json.JSONDecodeError as e:
-                    print(f"Warning: Invalid JSON in {grading_file}: {e}")
+                    print(f"警告：{grading_file} 中 JSON 无效：{e}")
                     continue
 
                 # Extract metrics
@@ -157,7 +157,7 @@ def load_run_results(benchmark_dir: Path) -> dict:
                 raw_expectations = grading.get("expectations", [])
                 for exp in raw_expectations:
                     if "text" not in exp or "passed" not in exp:
-                        print(f"Warning: expectation in {grading_file} missing required fields (text, passed, evidence): {exp}")
+                        print(f"警告：{grading_file} 中的 expectation 缺少必需字段 (text, passed, evidence)：{exp}")
                 result["expectations"] = raw_expectations
 
                 # Extract notes from user_notes_summary
@@ -363,7 +363,7 @@ def main():
     args = parser.parse_args()
 
     if not args.benchmark_dir.exists():
-        print(f"Directory not found: {args.benchmark_dir}")
+        print(f"目录不存在：{args.benchmark_dir}")
         sys.exit(1)
 
     # Generate benchmark
@@ -376,25 +376,25 @@ def main():
     # Write benchmark.json
     with open(output_json, "w") as f:
         json.dump(benchmark, f, indent=2)
-    print(f"Generated: {output_json}")
+    print(f"已生成：{output_json}")
 
     # Write benchmark.md
     markdown = generate_markdown(benchmark)
     with open(output_md, "w") as f:
         f.write(markdown)
-    print(f"Generated: {output_md}")
+    print(f"已生成：{output_md}")
 
     # Print summary
     run_summary = benchmark["run_summary"]
     configs = [k for k in run_summary if k != "delta"]
     delta = run_summary.get("delta", {})
 
-    print(f"\nSummary:")
+    print(f"\n摘要：")
     for config in configs:
         pr = run_summary[config]["pass_rate"]["mean"]
         label = config.replace("_", " ").title()
-        print(f"  {label}: {pr*100:.1f}% pass rate")
-    print(f"  Delta:         {delta.get('pass_rate', '—')}")
+        print(f"  {label}：通过率 {pr*100:.1f}%")
+    print(f"  差值：         {delta.get('pass_rate', '—')}")
 
 
 if __name__ == "__main__":

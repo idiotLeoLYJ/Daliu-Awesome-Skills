@@ -68,7 +68,7 @@ def run_loop(
     if holdout > 0:
         train_set, test_set = split_eval_set(eval_set, holdout)
         if verbose:
-            print(f"Split: {len(train_set)} train, {len(test_set)} test (holdout={holdout})", file=sys.stderr)
+            print(f"拆分：{len(train_set)} 训练 / {len(test_set)} 测试（holdout={holdout}）", file=sys.stderr)
     else:
         train_set = eval_set
         test_set = []
@@ -79,8 +79,8 @@ def run_loop(
     for iteration in range(1, max_iterations + 1):
         if verbose:
             print(f"\n{'='*60}", file=sys.stderr)
-            print(f"Iteration {iteration}/{max_iterations}", file=sys.stderr)
-            print(f"Description: {current_description}", file=sys.stderr)
+            print(f"迭代 {iteration}/{max_iterations}", file=sys.stderr)
+            print(f"描述：{current_description}", file=sys.stderr)
             print(f"{'='*60}", file=sys.stderr)
 
         # Evaluate train + test together in one batch for parallelism
@@ -164,11 +164,11 @@ def run_loop(
                 precision = tp / (tp + fp) if (tp + fp) > 0 else 1.0
                 recall = tp / (tp + fn) if (tp + fn) > 0 else 1.0
                 accuracy = (tp + tn) / total if total > 0 else 0.0
-                print(f"{label}: {tp+tn}/{total} correct, precision={precision:.0%} recall={recall:.0%} accuracy={accuracy:.0%} ({elapsed:.1f}s)", file=sys.stderr)
+                print(f"{label}：{tp+tn}/{total} 正确，precision={precision:.0%} recall={recall:.0%} accuracy={accuracy:.0%}（{elapsed:.1f}s）", file=sys.stderr)
                 for r in results:
                     status = "PASS" if r["pass"] else "FAIL"
                     rate_str = f"{r['triggers']}/{r['runs']}"
-                    print(f"  [{status}] rate={rate_str} expected={r['should_trigger']}: {r['query'][:60]}", file=sys.stderr)
+                    print(f"  [{status}] 命中率={rate_str} 期望={r['should_trigger']}：{r['query'][:60]}", file=sys.stderr)
 
             print_eval_stats("Train", train_results["results"], eval_elapsed)
             if test_summary:
@@ -177,18 +177,18 @@ def run_loop(
         if train_summary["failed"] == 0:
             exit_reason = f"all_passed (iteration {iteration})"
             if verbose:
-                print(f"\nAll train queries passed on iteration {iteration}!", file=sys.stderr)
+                print(f"\n第 {iteration} 轮所有训练查询全部通过！", file=sys.stderr)
             break
 
         if iteration == max_iterations:
             exit_reason = f"max_iterations ({max_iterations})"
             if verbose:
-                print(f"\nMax iterations reached ({max_iterations}).", file=sys.stderr)
+                print(f"\n已达最大迭代次数（{max_iterations}）。", file=sys.stderr)
             break
 
         # Improve the description based on train results
         if verbose:
-            print(f"\nImproving description...", file=sys.stderr)
+            print(f"\n正在改进描述…", file=sys.stderr)
 
         t0 = time.time()
         # Strip test scores from history so improvement model can't see them
@@ -209,7 +209,7 @@ def run_loop(
         improve_elapsed = time.time() - t0
 
         if verbose:
-            print(f"Proposed ({improve_elapsed:.1f}s): {new_description}", file=sys.stderr)
+            print(f"提议（{improve_elapsed:.1f}s）：{new_description}", file=sys.stderr)
 
         current_description = new_description
 
@@ -222,8 +222,8 @@ def run_loop(
         best_score = f"{best['train_passed']}/{best['train_total']}"
 
     if verbose:
-        print(f"\nExit reason: {exit_reason}", file=sys.stderr)
-        print(f"Best score: {best_score} (iteration {best['iteration']})", file=sys.stderr)
+        print(f"\n退出原因：{exit_reason}", file=sys.stderr)
+        print(f"最优得分：{best_score}（第 {best['iteration']} 轮）", file=sys.stderr)
 
     return {
         "exit_reason": exit_reason,
@@ -262,7 +262,7 @@ def main():
     skill_path = Path(args.skill_path)
 
     if not (skill_path / "SKILL.md").exists():
-        print(f"Error: No SKILL.md found at {skill_path}", file=sys.stderr)
+        print(f"错误：在 {skill_path} 未找到 SKILL.md", file=sys.stderr)
         sys.exit(1)
 
     name, _, _ = parse_skill_md(skill_path)
@@ -315,13 +315,13 @@ def main():
     # Write final HTML report (without auto-refresh)
     if live_report_path:
         live_report_path.write_text(generate_html(output, auto_refresh=False, skill_name=name))
-        print(f"\nReport: {live_report_path}", file=sys.stderr)
+        print(f"\n报告：{live_report_path}", file=sys.stderr)
 
     if results_dir and live_report_path:
         (results_dir / "report.html").write_text(generate_html(output, auto_refresh=False, skill_name=name))
 
     if results_dir:
-        print(f"Results saved to: {results_dir}", file=sys.stderr)
+        print(f"结果已保存至：{results_dir}", file=sys.stderr)
 
 
 if __name__ == "__main__":

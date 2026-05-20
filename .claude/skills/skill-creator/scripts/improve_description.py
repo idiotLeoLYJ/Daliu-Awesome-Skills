@@ -202,7 +202,7 @@ def main():
 
     skill_path = Path(args.skill_path)
     if not (skill_path / "SKILL.md").exists():
-        print(f"Error: No SKILL.md found at {skill_path}", file=sys.stderr)
+        print(f"错误：在 {skill_path} 未找到 SKILL.md", file=sys.stderr)
         sys.exit(1)
 
     eval_results = json.loads(Path(args.eval_results).read_text())
@@ -214,8 +214,8 @@ def main():
     current_description = eval_results["description"]
 
     if args.verbose:
-        print(f"Current: {current_description}", file=sys.stderr)
-        print(f"Score: {eval_results['summary']['passed']}/{eval_results['summary']['total']}", file=sys.stderr)
+        print(f"当前：{current_description}", file=sys.stderr)
+        print(f"得分：{eval_results['summary']['passed']}/{eval_results['summary']['total']}", file=sys.stderr)
 
     new_description = improve_description(
         skill_name=name,
@@ -227,7 +227,7 @@ def main():
     )
 
     if args.verbose:
-        print(f"Improved: {new_description}", file=sys.stderr)
+        print(f"改进后：{new_description}", file=sys.stderr)
 
     # Output as JSON with both the new description and updated history
     output = {
