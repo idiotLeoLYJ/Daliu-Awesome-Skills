@@ -1,0 +1,21 @@
+{
+  "name": "daliu-awesome-skills",
+  "owner": {
+    "name": "Daliu"
+  },
+  "metadata": {
+    "description": "Daliu 的 skill 市场——中文优先的 Claude Code / Codex / OpenClaw skill 集合。",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "skill-creator-cn",
+      "source": "./plugins/skill-creator-cn",
+      "description": "中文优先、自适应用户水平的引导式 skill 创作工具：把模糊想法逼成清晰可用的 skill，覆盖创建/改进/验证/安装全流程。",
+      "version": "1.0.0",
+      "author": {
+        "name": "Daliu"
+      }
+    }
+  ]
+}
