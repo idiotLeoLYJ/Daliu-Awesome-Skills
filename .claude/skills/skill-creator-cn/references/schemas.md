@@ -1,6 +1,6 @@
 # JSON Schemas
 
-This document defines the JSON schemas used by skill-creator.
+This document defines the JSON schemas used by skill-creator-cn.
 
 ## 目录
 - [evals.json](#evalsjson) — 一个 skill 的评测用例集
