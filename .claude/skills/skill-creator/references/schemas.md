@@ -36,50 +36,24 @@ Defines the evals for a skill. Located at `evals/evals.json` within the skill di
 
 ---
 
-## history.json
+## eval_metadata.json
 
-Tracks version progression in Improve mode. Located at workspace root.
+Per-test-case metadata for a heavy-eval run. Located at `<eval-dir>/eval_metadata.json` (one per `eval-*` directory; the same directory holds the per-config `run-*/grading.json` files). Written when setting up an iteration; read by `aggregate_benchmark.py`.
 
 ```json
 {
-  "started_at": "2026-01-15T10:30:00Z",
-  "skill_name": "pdf",
-  "current_best": "v2",
-  "iterations": [
-    {
-      "version": "v0",
-      "parent": null,
-      "expectation_pass_rate": 0.65,
-      "grading_result": "baseline",
-      "is_current_best": false
-    },
-    {
-      "version": "v1",
-      "parent": "v0",
-      "expectation_pass_rate": 0.75,
-      "grading_result": "won",
-      "is_current_best": false
-    },
-    {
-      "version": "v2",
-      "parent": "v1",
-      "expectation_pass_rate": 0.85,
-      "grading_result": "won",
-      "is_current_best": true
-    }
-  ]
+  "eval_id": 0,
+  "eval_name": "descriptive-name-here",
+  "prompt": "The user's task prompt",
+  "assertions": []
 }
 ```
 
 **Fields:**
-- `started_at`: ISO timestamp of when improvement started
-- `skill_name`: Name of the skill being improved
-- `current_best`: Version identifier of the best performer
-- `iterations[].version`: Version identifier (v0, v1, ...)
-- `iterations[].parent`: Parent version this was derived from
-- `iterations[].expectation_pass_rate`: Pass rate from grading
-- `iterations[].grading_result`: "baseline", "won", "lost", or "tie"
-- `iterations[].is_current_best`: Whether this is the current best version
+- `eval_id`: Integer identifier. `aggregate_benchmark.py` reads this to label runs; if absent it falls back to the `eval-N` directory number.
+- `eval_name`: Descriptive name for the test case (surfaces as the section header in the viewer).
+- `prompt`: The user's task prompt that was executed.
+- `assertions`: List of expectation strings to grade. May be empty in the lightweight pass; filled in for quantitative grading.
 
 ---
 
@@ -162,7 +136,7 @@ Output from the grader agent. Located at `<run-dir>/grading.json`.
 
 ## metrics.json
 
-Output from the executor agent. Located at `<run-dir>/outputs/metrics.json`.
+Optional. Output from the run (executor) subagent, located at `<run-dir>/outputs/metrics.json`. Only present when the run subagent emits it; the grader and the viewer read it if found and degrade gracefully when it's absent.
 
 ```json
 {
@@ -218,7 +192,7 @@ Wall clock timing for a run. Located at `<run-dir>/timing.json`.
 
 ## benchmark.json
 
-Output from Benchmark mode. Located at `benchmarks/<timestamp>/benchmark.json`.
+Output of `aggregate_benchmark.py`. Located in the iteration/benchmark directory you pass to the script (e.g. `<skill>-workspace/iteration-N/benchmark.json`).
 
 ```json
 {
