@@ -82,6 +82,9 @@ description: 创建、修改、改进 skill，并衡量其表现。当用户想�
    E5 改进/调试 ─→ references/改进调试.md（诊断：不触发/行为跑偏/过欠触发/太重）
         │
         ▼
+   ✦ 确认门：把四要素回述给用户、获批才开写（E1–E4 收尾必经，见 需求共创.md 第六节）
+        │
+        ▼
 ③ 共有打磨循环（见下文"起草 SKILL.md"及后续章节）
    起草 SKILL.md（含 description；顺带确认 依赖/工具/MCP 可用性）
    → 验证【分层：轻量"跑给你看"默认 / 重型量化评测可选】
@@ -230,12 +233,13 @@ Skill 不得包含恶意代码、漏洞利用代码或任何可能损害系统�
 
 - **发现跨用例的重复工作**。读各测试用例的运行记录，看看子代理有没有各自独立写了类似的辅助脚本（比如 3 个用例都写了 `create_docx.py`）。如果有，这是强信号：把这个脚本写好放进 `scripts/`，让 skill 直接调用，省去每次重新造轮子。
 
-改进后：
+改进后，**按你当前走的验证档重跑**（别无脑上重型）：
 1. 应用改动到 skill
-2. 跑所有测试用例，放入新的 `iteration-<N+1>/` 目录，包含 baseline run
-3. 启动 reviewer 并加上 `--previous-workspace` 指向上一轮
-4. 等用户审阅完告诉你
-5. 读新反馈，再改，循环
+2. 重新验证：
+   - **轻量档（默认）**：重跑那 2–3 个测试提示词，把新产出摆给用户看，问"这版好点了吗？"——不建目录、不跑 baseline。
+   - **重型档（进阶）**：跑全部测试用例放入新的 `iteration-<N+1>/` 目录（含 baseline run），启动 eval viewer（`eval-viewer/generate_review.py`）并加 `--previous-workspace` 指向上一轮——细节见 `references/重型评测.md`。
+3. 等用户看完反馈
+4. 读新反馈，再改，循环
 
 直到：用户说满意、反馈全为空、或已经没有实质进展，停止循环。
 
@@ -297,7 +301,7 @@ python -m scripts.package_skill <path/to/skill-folder>
 
 `agents/*.md`、`scripts/*.py`、`references/schemas.md` 是供本 skill 内部使用的子代理指令、脚本和 schema 定义，保持英文原样；它们输出的自由文本（evidence/reasoning/笔记等）由各 agent 文件自身的语言指令控制（默认跟随用户语言）。
 
-`eval-viewer/viewer.html` 和 `assets/eval_review.html` 是**用户可见的 UI**，正在单独本地化，不属于"内部文件"。
+`eval-viewer/viewer.html` 和 `assets/eval_review.html` 是**用户可见的 UI**，已中文化，不属于"内部文件"。同理 `scripts/` 里生成用户可见报告的部分（`generate_report.py` 等）也已中文化；脚本里给开发者看的 `print` 状态/错误同样已中文化。
 
 - `agents/grader.md` — 评估 assertion 是否通过
 - `agents/comparator.md` — 对两份输出做盲评 A/B 对比

@@ -717,7 +717,7 @@
       if (configMatch) {
         const config = configMatch[1];
         const isBaseline = config === "without_skill" || config === "old_skill";
-        badge.textContent = config.replace(/_/g, " ");
+        badge.textContent = cfgLabel(config);
         badge.className = "config-badge " + (isBaseline ? "config-baseline" : "config-primary");
         badge.style.display = "inline-block";
       } else {
@@ -1102,6 +1102,12 @@
       return div.innerHTML;
     }
 
+    // 配置键 → 中文显示标签（config 键本身仍用于分组/着色逻辑，不可改）
+    function cfgLabel(config) {
+      const map = { with_skill: "有 skill", without_skill: "无 skill", new_skill: "新版", old_skill: "旧版" };
+      return map[config] || config.replace(/_/g, " ");
+    }
+
     // ---- View switching ----
     function switchView(view) {
       document.querySelectorAll(".view-tab").forEach(t => t.classList.remove("active"));
@@ -1157,8 +1163,8 @@
       const configs = Object.keys(summary).filter(k => k !== "delta");
       const configA = configs[0] || "config_a";
       const configB = configs[1] || "config_b";
-      const labelA = configA.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
-      const labelB = configB.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const labelA = cfgLabel(configA);
+      const labelB = cfgLabel(configB);
       const a = summary[configA] || {};
       const b = summary[configB] || {};
       const delta = summary.delta || {};
@@ -1219,7 +1225,7 @@
             if (configRuns.length === 0) continue;
 
             const rowClass = ci === 0 ? "benchmark-row-with" : "benchmark-row-without";
-            const configLabel = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+            const configLabel = cfgLabel(config);
 
             for (const run of configRuns) {
               const r = run.result || {};
@@ -1274,7 +1280,7 @@
             html += '<table class="benchmark-table" style="margin-top: 0.5rem;">';
             html += "<thead><tr><th>断言</th>";
             for (const config of configGroups) {
-              const label = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+              const label = cfgLabel(config);
               html += "<th>" + escapeHtml(label) + "</th>";
             }
             html += "</tr></thead><tbody>";
@@ -1289,7 +1295,7 @@
                   if (exp) {
                     const cls = exp.passed ? "benchmark-delta-positive" : "benchmark-delta-negative";
                     const icon = exp.passed ? "\u2713" : "\u2717";
-                    html += '<span class="' + cls + '" title="Run ' + run.run_number + ': ' + escapeHtml(exp.evidence || "") + '">' + icon + "</span> ";
+                    html += '<span class="' + cls + '" title="第' + run.run_number + '轮：' + escapeHtml(exp.evidence || "") + '">' + icon + "</span> ";
                   } else {
                     html += "— ";
                   }
