@@ -5,13 +5,22 @@
   },
   "metadata": {
     "description": "Daliu 的 skill 市场——中文优先的 Claude Code / Codex / OpenClaw skill 集合。",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "skill-creator-cn",
       "source": "./plugins/skill-creator-cn",
       "description": "中文优先、自适应用户水平的引导式 skill 创作工具：把模糊想法逼成清晰可用的 skill，覆盖创建/改进/验证/安装全流程。",
+      "version": "1.0.0",
+      "author": {
+        "name": "Daliu"
+      }
+    },
+    {
+      "name": "qima",
+      "source": "./plugins/qima",
+      "description": "齐码 · 专用于 Vibe Coding 的六步流水线套件（idea → interaction → architecture → design → prototype → implement）。核心是对齐：每个 skill 的入口必定是上一个 skill 的产物，逐环确定式交接，把想法推进到高级审美、能跑且实现=设计的产品。6 个 skill 需整套安装。",
       "version": "1.0.0",
       "author": {
         "name": "Daliu"

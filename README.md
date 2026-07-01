@@ -1,253 +1,169 @@
-# skill-creator-cn · 帮任何人做出能用的 skill
+<img src="./avatar.jpg" align="left" width="96" height="96" alt="Daliu 头像">
 
-![platforms](https://img.shields.io/badge/Claude%20Code%20·%20Codex%20·%20OpenClaw-supported-brightgreen)
-![language](https://img.shields.io/badge/中文优先-跟随用户语言-blue)
-![type](https://img.shields.io/badge/type-Agent%20Skill-8a2be2)
-![license](https://img.shields.io/badge/license-Apache--2.0-lightgrey)
+# Daliu Awesome Skills
 
-> 一个**中文优先、能自适应你水平**的引导式 **skill 创作工具**。
-> 你说一句模糊的话，它带你把需求问清楚，写出一个**能用的 skill**，并告诉你怎么装、怎么用。
+中文优先的 Agent Skill 合集 · Maintained by **[Daliu](https://github.com/idiotLeoLYJ)**
 
-**输入是「我想做个帮我做 X 的 skill」，产出是一个能用的 skill + 你知道怎么用它。** 全程中文，不用懂技术。
+<br clear="left">
 
----
+覆盖 Vibe Coding 产品开发与 skill 创作两类工作。所有 skill 采用标准 `SKILL.md` 格式，同一份内容在 Claude Code、Codex、OpenClaw 三个平台通用，遵循 [Agent Skills](https://agentskills.io) 开放标准。
 
-## 它解决什么
-
-做 skill 真正难的，从来不是"写文件"，而是两件事：
-
-- **想不清** —— 有个模糊念头，但说不清输出是什么、什么时候触发、输入长什么样、哪些情况不该处理。
-- **不懂门道 / 被吓退** —— 一看到 JSON、assertion、benchmark、frontmatter 就退场。
-
-市面上的工具大多会写、会评测、会打包，却恰恰在最前、最难的"**帮人把需求想清楚**"这一段最薄，而且是英文、默认就上重型评测。**这个 skill 把火力集中在了这里。**
+![platforms](https://img.shields.io/badge/Claude_Code_·_Codex_·_OpenClaw-supported-2ea44f?style=flat-square)
+![skills](https://img.shields.io/badge/skills-7-informational?style=flat-square)
+![lang](https://img.shields.io/badge/中文优先-blue?style=flat-square)
+![standard](https://img.shields.io/badge/Agent_Skills-standard-8957e5?style=flat-square)
 
 ---
 
-## 效果：走一遍真实流程
+## 内容一览
 
-它不是表单、不是问卷，而是一段对话：
-
-```
-你：我每天把客户发来的报价邮件整理成一张表格，烦死了，能不能搞个 skill。
-
-它：（先判断这值得做）这种每天重复的事很适合做成 skill。先问一句——
-    你最后要的是一个能下载的表格文件，还是直接贴在对话里的内容？
-
-你：贴在对话里就行。
-
-它：好。邮件里你最关心抽出哪几项？金额、客户名、报价日期？还是都要？
-
-你：客户名、金额、日期。
-
-它：有没有哪种邮件你不想让它自动处理的？（比如内部邮件、催款邮件）
-
-你：内部邮件别动。
-
-它：我理解是这样——
-    · 做什么：从一封报价邮件抽出 客户名 / 金额 / 报价日期，生成一行表格数据
-    · 何时触发：你说"整理这封报价邮件"之类
-    · 输入：一封客户报价邮件；输出：一行（客户名 | 金额 | 日期）
-    · 边界：内部邮件不处理
-    对吗？没问题我就开始写了。
-
-你：对。
-
-它：（写出 SKILL.md → 拿你一封真实邮件跑一遍给你看 → 你确认/微调 →
-     最后告诉你把文件夹放进 skills 目录，新开会话说"整理这封报价邮件"就能用）
-```
-
-全程你只是在回答问题和确认，没碰任何术语。
-
----
-
-## 30 秒上手
-
-**Claude Code（最原生）：**
-
-```text
-/plugin marketplace add idiotLeoLYJ/Daliu-Awesome-Skills
-/plugin install skill-creator-cn@daliu-awesome-skills
-/reload-plugins
-```
-
-**一行装到任意平台（自动检测 claude / codex / openclaw）：**
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/idiotLeoLYJ/Daliu-Awesome-Skills/main/install.sh | bash
-```
-
-装好后，新开一个会话，直接说「帮我做个 skill」或「我想做个 skill 但不知道怎么开始」即可。
-
----
-
-## 你可以这样跟它说
-
-```
-我每天都要把 Excel 里的数据整理成周报，能不能做个 skill 帮我。
-```
-```
-把咱们刚才一起做的这个数据清洗流程，存成一个 skill。
-```
-```
-这是我们团队的客服回复规范（一份文档），照着它做一个 skill。
-```
-```
-我之前做的那个 skill 老是不被触发，帮我看看怎么回事。
-```
-
----
-
-## 能力一览
-
-- 🚦 **前置闸门** —— 动手前先判断"要不要做成 skill / 有没有现成类似的 / 是不是该拆成几个"，该劝退就劝退。
-- 🧭 **五类入口路由** —— 从零想法 / 从对话提取 / 从现成材料 / 从草稿完善 / 改进调试已有 skill，各走最优路径。
-- 🗣️ **需求共创** —— 四要素框架 + 一次一问 + 给 2–3 个方案而非逼问 + YAGNI 收敛 + 动手前确认门。
-- 🎚️ **水平自适应** —— 从你的措辞自动判断水平，调整用词深度，全程不打断问"你几级"。
-- ✅ **分层验证** —— 默认轻量"跑给你看"（零术语）；老手/严谨场景才上重型量化评测。
-- 🚚 **最后一公里** —— 装哪、怎么确认装上、怎么自测会不会被触发、怎么打包分发。
-- 🎯 **触发描述优化** —— 自动优化 skill 的 `description` 提升被调用准确率（Claude Code）。
-- 🌏 **全中文** —— 对话、生成的 skill、评测界面、报告全中文，并跟随你的语言。
-
----
-
-## 适合 / 不适合
-
-| ✅ 适合 | ❌ 不适合 |
-|---|---|
-| 有重复痛点、想自动化的人（哪怕完全不懂技术） | 一次性任务——直接问 AI 就行，不用做 skill |
-| 想把已有流程 / 一段对话固化成可复用 skill | 想一次生成一整套 skill（本工具一次聚焦一个） |
-| 已有 skill 不好用、想诊断改进 | 只能靠截图 / 逆向现有代码做参考（暂不支持） |
-| 想要全中文、低门槛的创作体验 | — |
-
----
-
-## 典型场景
-
-| 你想做的 | 它怎么帮你 |
-|---|---|
-| 把每天重复的烦事自动化 | 从一句模糊想法，挖到清晰、能用的 skill |
-| 「把咱们刚才做的存成 skill」 | 从当前对话里提取步骤/工具/你的纠正，不重新盘问 |
-| 照着一份 SOP / 流程文档做 skill | 分析材料，反推出四要素，再补缺 |
-| 给几对「输入→输出」例子，照着套路做 | 反推转换规则与输出格式，并防过拟合 |
-| 已有 skill 不触发 / 跑偏 / 太啰嗦 | 诊断剧本「症状→检查点→动作」对症修 |
-| 做完了不会装 | 最后一公里带你装好、自测触发 |
-
----
-
-## 为什么需要它
-
-- **做 skill 难的是想清楚需求，不是写文件** —— 它最厚的地方，正是别的工具最薄的地方。
-- **不懂技术也能用** —— 自动适应水平、零术语默认、给选项让你挑而非凭空想。
-- **不为做而做** —— 闸门会拦下不值得做成 skill 的需求，省你时间、建立信任。
-- **管到能用为止** —— 不是生成完文件就撒手，而是带到"装好、跑通、确认会触发"。
-- **增强而非重造** —— 站在成熟的官方 skill-creator 肩上，复用其评测/打包/描述优化后端，只把最薄弱的中文前端重写。既好用又可靠。
-
----
-
-## 平台支持
-
-所有内容都是标准 `SKILL.md` 格式，**同一份内容三平台通用**。
-
-| 平台 | 状态 | 说明 |
+| 套件 | 用途 | 包含 skill |
 |---|---|---|
-| **Claude Code** | ✅ 完整 | 插件市场一键安装；全部功能可用（含触发描述优化） |
-| **Codex** | ✅ 支持 | 同格式直接安装；「触发描述优化」依赖 `claude -p`，此功能不可用，其余通用 |
-| **OpenClaw** | ✅ 支持 | 同格式 / 可经 ClawHub；「触发描述优化」同上不可用 |
+| [**齐码 · qima**](#qima) | 专用于 Vibe Coding，接管从想法到「高级审美、能跑的产品」的整条链路 | 6 |
+| [**skill-creator-cn**](#skill-creator-cn) | 引导式 skill 创作工具，覆盖创建、改进、验证、安装全流程 | 1 |
 
-> ⚠️ 唯一的跨平台限制：「description 触发优化」(`run_loop.py`) 内部调用 Claude Code 的 `claude -p`，**仅在 Claude Code 上可用**。引导式创建、改进、轻量验证等核心能力三平台一致。
+安装方式见「[安装](#安装)」，各套件触发词见对应章节。
+
+---
+
+## 齐码 · qima
+
+<a id="qima"></a>
+
+专用于 Vibe Coding 的一套 skill，目标是接管「从一个想法，到一个高级审美、能跑的产品」的整条链路，无论使用者是否具备编程基础。它针对 Vibe Coding 中一批常被跳过的问题：想法价值不确定、需求不清晰、技术栈不固定、设计不专业、审美不高级、实现不规范。
+
+### 核心理念：对齐
+
+当前 Vibe Coding 的常见做法是把需求整体交给 AI 生成，结果往往是反复返工、推倒重来。原因不在生成能力——**代码生成早已不是瓶颈**；真正缺失的是清晰的思路、专业的审美、稳健的技术架构，以及贯穿每一环的纪律。
+
+本套件的核心是**对齐**，本质上是软件工程中的契约式设计（Design by Contract）：在动手之前，把「做什么、谁对谁负责」定义到不留歧义。落到工程上就是一条规则——**每个 skill 的入口必定是上一个 skill 的产物**。六个 skill 各自独立，但都带有向下一阶段的确定式交接，从而保证每一环遵循一致规范、逐环对齐。
+
+```
+┌──────┐   ┌─────────────┐   ┌──────────────┐   ┌────────┐   ┌───────────┐   ┌───────────┐
+│ idea │ → │ interaction │ → │ architecture │ → │ design │ → │ prototype │ → │ implement │
+└──────┘   └─────────────┘   └──────────────┘   └────────┘   └───────────┘   └───────────┘
+```
+
+| # | skill | 产出 | 职责 |
+|:-:|---|---|---|
+| 1 | [`vibe-idea`](./plugins/qima/skills/vibe-idea/SKILL.md) | `idea.md` | 以产品评估标准澄清并逼问想法（痛点真实性、目标用户、使用场景与频率、MVP 边界、成功指标），并从流变重构、成本坍缩、人即环境、可验证黑盒四个视角评估其颠覆性，收敛为立得住的立项定义 |
+| 2 | [`vibe-interaction`](./plugins/qima/skills/vibe-interaction/SKILL.md) | `interaction.md` | 将每个页面与可交互元素的行为定义到零歧义：用呈现方式分类法（11 类）为每个元素标注唯一行为，配元素规格表（触发条件、门控、多状态）与页面四态（加载 / 空 / 出错 / 无权限） |
+| 3 | [`vibe-architecture`](./plugins/qima/skills/vibe-architecture/SKILL.md) | `architecture.md` | 依交互文档的数据需求反推数据模型、表结构与前后端接口，在固定技术基线上派生技术骨架（含行级安全规则）；技术栈提供默认值，亦可调整 |
+| 4 | [`vibe-design`](./plugins/qima/skills/vibe-design/SKILL.md) | `design.md` | 承接用户提供的视觉来源（DESIGN.md），固化为含色系、字体、组件、布局的标准视觉准则，作为下游唯一视觉真相；不生成、不替用户发明审美 |
+| 5 | [`vibe-prototype`](./plugins/qima/skills/vibe-prototype/SKILL.md) | `prototypes/` | 依 design.md 与 interaction.md 为每个页面（含弹窗、子页面）生成发送给 Stitch 的提示词，产出原型并与交互文档双向对齐，使原型与最终实现一致 |
+| 6 | [`vibe-implement`](./plugins/qima/skills/vibe-implement/SKILL.md) | 代码 | 将已对齐的四份产物落成代码，通过贯穿上下文的核对流程做到「不多不少」——代码不出现文档外的内容，文档中的每个交互都逐条落地核销，即实现 = 设计 |
+
+### 关键设计
+
+- **零歧义交互（vibe-interaction）** 是全套件最核心的一环。传统 Vibe Coding 通常只覆盖核心页面，而忽略按钮、链接、弹窗、抽屉、确认框等占据交互主体的元素。呈现方式分类法要求每个可交互元素在 navigate / modal / confirm / drawer / popover / bottomsheet / toast / inline-expand / inline-edit / newtab / download 中标注且只标注一种，从源头消除「点击后是弹窗还是跳转」的歧义。
+- **视觉不由 AI 发明（vibe-design）**。AI 难以稳定遵循一整套设计风格，且倾向输出趋同的默认样式。本 skill 沿用 Claude Design 的方法：由用户选定一个认可的视觉来源（如从 [styles.refero.design](https://styles.refero.design) 获取的 DESIGN.md），将其结构化为规范，后续所有页面据此实现。
+- **实现即设计（vibe-implement）**。实现阶段引入 Harness Engineering 方法与始终在上下文中的核对流程，将目标从「实现约等于设计」收紧为「实现等于设计」。
+
+### 为何作为一个套件统一安装
+
+六个 skill 通过彼此的名称互相反触发与移交——例如在实现阶段发现交互未定义清楚时，`vibe-implement` 会移交回 `vibe-interaction`。仅当全部安装时该移交才成立，因此打包为一个套件一次装齐。
+
+### 触发方式
+
+自然语言描述即可，套件会路由到对应阶段：
+
+```
+我有个想法，想做个 XX             → vibe-idea
+把每个按钮点了之后如何跳转理清楚     → vibe-interaction
+按交互文档设计数据库与接口          → vibe-architecture
+将设计稿整理成设计系统             → vibe-design
+接入 Stitch，为每个页面生成原型     → vibe-prototype
+文档齐备，开始实现 / 部署          → vibe-implement
+```
+
+### 前置依赖
+
+- 第 1、6 阶段会调用 [superpowers](https://github.com/obra/superpowers) 系列 skill（brainstorming、writing-plans、test-driven-development 等），需一并安装；
+- 第 5 阶段 `vibe-prototype` 需先配置 Stitch MCP，并使用 Google Stitch 生成原型；
+- 第 3、6 阶段的技术基线固定为 Next.js（App Router）+ 腾讯云开发 CloudBase + shadcn/ui，部署经 CloudBase MCP；skill 的职责是在该基线之上做项目级适配，而非每次重新选型。
+
+---
+
+## skill-creator-cn
+
+<a id="skill-creator-cn"></a>
+
+引导式 skill 创作工具，中文优先，可依用户表达自动调整表达深度。创建 skill 的主要难点在于需求定义（输出形态、触发时机、边界不清）与工具门槛（frontmatter、评测等术语）。本 skill 聚焦需求定义阶段：通过一次一问的对话收敛需求，产出可用的 `SKILL.md`，并给出安装与触发自测指引。
+
+- **适用场景**：将重复性工作自动化（无需技术背景）；把已有流程或一段对话固化为可复用 skill；诊断并改进无法正确触发的已有 skill。
+- **不适用**：一次性任务（直接对话即可，无需 skill）；一次生成一整套 skill（本工具每次聚焦一个）。
+- **与官方 skill-creator 的关系**：复用其评测、打包、描述优化后端，重写中文需求挖掘前端并按用户水平分层。
+
+**触发方式**：
+
+```
+帮我做个 skill
+我想做个 skill 但不知道从哪开始
+把这个流程存成一个 skill
+照这份文档做一个 skill
+我的 skill 无法被触发，帮我排查
+```
+
+详细说明见 [SKILL.md](./plugins/skill-creator-cn/skills/skill-creator-cn/SKILL.md) 与 [完整讲解](./plugins/skill-creator-cn/skills/skill-creator-cn/README.md)。
+
+> 跨平台限制：「description 触发优化」依赖 Claude Code 的 `claude -p`，仅在 Claude Code 上可用；其余核心能力三平台一致。
 
 ---
 
 ## 安装
 
-### 方式一 · Claude Code 插件市场（推荐）
+<a id="安装"></a>
+
+**方式一 · Claude Code 插件市场**
 
 ```text
 /plugin marketplace add idiotLeoLYJ/Daliu-Awesome-Skills
+/plugin install qima@daliu-awesome-skills
 /plugin install skill-creator-cn@daliu-awesome-skills
 /reload-plugins
 ```
 
-### 方式二 · 一行脚本（跨平台）
+**方式二 · 一行脚本**（跨平台，自动检测 claude / codex / openclaw）
 
 ```bash
-# 自动检测已安装的 agent 并分别安装
+# 安装全部
 curl -fsSL https://raw.githubusercontent.com/idiotLeoLYJ/Daliu-Awesome-Skills/main/install.sh | bash
 
-# 或显式指定
-curl -fsSL .../install.sh | bash -s -- --claude --codex --openclaw   # 或 --all
+# 仅安装指定套件
+curl -fsSL .../install.sh | bash -s -- --plugin qima
+curl -fsSL .../install.sh | bash -s -- --claude --plugin skill-creator-cn
 ```
 
-- Codex：装到 `~/.codex/skills/skill-creator-cn`，若 `/skills` 没自动出现，按脚本提示把一段 `[[skills]]` 加进 `~/.codex/config.toml` 后重启。
-- OpenClaw：装到 `~/.openclaw/skills/skill-creator-cn`，也可经 ClawHub；目录以你的版本为准，必要时 `openclaw onboard`。
+`--plugin qima` 会自动展开安装其内含的 6 个 skill；平台参数 `--claude / --codex / --openclaw / --all` 缺省时按本机已安装的 agent 自动决定。
 
-### 方式三 · 手动
-
-把 `plugins/skill-creator-cn/skills/skill-creator-cn/` 整个文件夹复制到对应平台的 skills 目录（目录名须与 `SKILL.md` 的 `name` 一致，都是 `skill-creator-cn`）。
-
-### 触发关键词
-
-装好后，下面这些话会唤起它：
-
-> 「帮我做个 skill」「我想做个 skill 但不知道怎么做」「把刚才对话变成 skill」「照这个文档做个 skill」「我的 skill 不触发」「优化一下 skill 的触发描述」
+**方式三 · 手动**：将 `plugins/<套件>/skills/` 下的每个 skill 目录复制到对应平台的 skills 目录。
 
 ---
 
-## 使用流程
-
-1. **闸门** —— 先判断这值不值得做成 skill、有没有重复、要不要拆。
-2. **识别入口** —— 你是从零想法、从对话、从材料、从草稿，还是来改进已有 skill。
-3. **需求共创** —— 一次一问，把需求收敛到四要素（做什么 / 何时触发 / 输入输出 / 边界）。
-4. **确认门** —— 把理解回述给你，"这样对吗？" 获批才动手。
-5. **起草** —— 写出 SKILL.md（含触发描述），并做一遍草稿自检。
-6. **验证** —— 默认拿真实例子跑给你看；需要严谨时再上量化评测。
-7. **迭代** —— 看结果 → 改 → 重跑，直到满意。
-8. **最后一公里** —— 告诉你放哪、怎么确认装上、怎么自测触发、怎么打包。
-
-完整指引见 [skill 自身的 README](plugins/skill-creator-cn/skills/skill-creator-cn/README.md) 与其 `SKILL.md`。
-
----
-
-## 仓库结构
+## 仓库结构与新增套件
 
 ```
 Daliu-Awesome-Skills/
-├── .claude-plugin/marketplace.json          # Claude Code 市场入口
-├── install.sh                               # 跨平台安装器
-├── plugins/skill-creator-cn/
-│   ├── .claude-plugin/plugin.json           # 插件清单
-│   └── skills/skill-creator-cn/             # skill 正本
-│       ├── SKILL.md                         # 主体：路由 + 闸门 + 流程地图
-│       ├── references/                      # 需求共创 / 改进调试 / 重型评测 / 最后一公里 / schemas
-│       ├── scripts/                         # 评测、打包、描述优化脚本
-│       ├── agents/  eval-viewer/  assets/   # 评测子代理与审阅界面
-│       └── README.md                        # skill 的价值/场景详解
-└── docs/                                     # 设计与实现文档（历史记录）
+├── .claude-plugin/marketplace.json     # 插件市场入口，登记全部套件
+├── install.sh                          # 跨平台安装器，自动发现 plugins/ 下所有套件
+├── plugins/
+│   ├── qima/                           # 齐码 · Vibe Coding 流水线（含 6 个 skill）
+│   │   ├── .claude-plugin/plugin.json
+│   │   └── skills/{vibe-idea, vibe-interaction, vibe-architecture,
+│   │               vibe-design, vibe-prototype, vibe-implement}/
+│   └── skill-creator-cn/               # 单 skill 套件
+│       ├── .claude-plugin/plugin.json
+│       └── skills/skill-creator-cn/
+└── README.md
 ```
 
-新增 skill：往 `plugins/<名字>/skills/<名字>/` 放，并在 `marketplace.json` 的 `plugins` 里登记一条。
-
----
-
-## 常见问题
-
-**我完全不懂代码，能用吗？**
-能。它默认用大白话、给你选项挑，不往你脸上甩术语；做完还会手把手告诉你怎么装、怎么用。
-
-**它和官方 skill-creator 什么关系？**
-增强版。保留了官方那套成熟的评测 / 打包 / 描述触发优化后端，把最薄弱、最英文的"需求挖掘"前端彻底重写并中文化、按用户水平分层。
-
-**三个平台都能用全部功能吗？**
-核心能力（引导创建、改进、轻量验证）三平台一致。只有「触发描述优化」依赖 Claude Code 的 `claude -p`，在 Codex / OpenClaw 上不可用。
-
-**它支持英文吗？**
-中文优先，但会跟随你的语言——你用英文，它就用英文。
-
-**能一次帮我生成一整套相关 skill 吗？**
-暂不。它每次聚焦做好一个 skill；如果你的想法其实是好几个，它会提醒你拆开。
+**新增套件**：① 在 `plugins/<套件名>/skills/<skill名>/` 放置 `SKILL.md`；② 补充 `plugins/<套件名>/.claude-plugin/plugin.json`；③ 在 `marketplace.json` 的 `plugins` 数组中登记一条。`install.sh` 会自动发现，无需修改脚本。
 
 ---
 
 ## License
 
-[Apache-2.0](plugins/skill-creator-cn/skills/skill-creator-cn/LICENSE.txt) · 基于 Anthropic 官方 skill-creator 增强而来。
+- **skill-creator-cn** — [Apache-2.0](./plugins/skill-creator-cn/skills/skill-creator-cn/LICENSE.txt)，基于 Anthropic 官方 skill-creator 增强。
+- **齐码 · qima（Vibe Coding 流水线）** — 随本仓库开源。
+
+问题与建议欢迎通过 Issue / Discussion 反馈。
