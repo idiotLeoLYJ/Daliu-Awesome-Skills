@@ -6,10 +6,10 @@
 
 <br clear="left">
 
-覆盖 Vibe Coding 产品开发与 skill 创作两类工作。所有 skill 采用标准 `SKILL.md` 格式，同一份内容在 Claude Code、Codex、OpenClaw 三个平台通用，遵循 [Agent Skills](https://agentskills.io) 开放标准。
+覆盖 Vibe Coding 产品开发、skill 创作与深度学习三类工作。所有 skill 采用标准 `SKILL.md` 格式，同一份内容在 Claude Code、Codex、OpenClaw 三个平台通用，遵循 [Agent Skills](https://agentskills.io) 开放标准。
 
 ![platforms](https://img.shields.io/badge/Claude_Code_·_Codex_·_OpenClaw-supported-2ea44f?style=flat-square)
-![skills](https://img.shields.io/badge/skills-7-informational?style=flat-square)
+![skills](https://img.shields.io/badge/skills-8-informational?style=flat-square)
 ![lang](https://img.shields.io/badge/中文优先-blue?style=flat-square)
 ![standard](https://img.shields.io/badge/Agent_Skills-standard-8957e5?style=flat-square)
 
@@ -21,6 +21,7 @@
 |---|---|---|
 | [**齐码 · qima**](#qima) | 专用于 Vibe Coding，接管从想法到「高级审美、能跑的产品」的整条链路 | 6 |
 | [**skill-creator-cn**](#skill-creator-cn) | 引导式 skill 创作工具，覆盖创建、改进、验证、安装全流程 | 1 |
+| [**十步学习法 · ten-step-learning**](#ten-step-learning) | 五视角 STORM × 费曼闭环的端到端学习流水线，只给一个主题，产出可留存的单文件学习 HTML | 1 |
 
 安装方式见「[安装](#安装)」，各套件触发词见对应章节。
 
@@ -110,6 +111,59 @@
 
 ---
 
+## 十步学习法 · ten-step-learning
+
+<a id="ten-step-learning"></a>
+
+把大刘《用 Claude / Codex / Workbuddy 10 倍速学习任何知识》里的「十步法」做成一次性可执行的 skill：**用户只给一个主题，skill 就从头到尾自动跑完十步，产出一个非常详细、DESIGN 合规的单文件学习 HTML**。方法融合斯坦福 **STORM**（检索增强的多视角调研）与 Rahul「一条路径、一次测试、一次压缩、一个反馈循环」，收敛为「学习 → 深化 → 记忆 → 回顾」的完整闭环。
+
+### 核心理念：闭环 + 逐环交接
+
+十步不是十段独立内容，而是一条线——**前一步的产物是后一步的输入**，逐环消费、严禁跳序、严禁凭空生成。
+
+```
+① 五视角 STORM → ② 矛盾图谱 → ③ 综合简报 → ④ 同行评审自检 → ⑤ 资源筛选
+      → ⑥ 学习阶梯 → ⑦ 2 小时核心 20% → ⑧ 考到崩溃 → ⑨ 费曼循环 → ⑩ 一页速查表
+```
+
+| 步 | 名称 | 产出（原始产物） |
+|:-:|---|---|
+| 1 | 五视角 STORM | 5 位专家各自的立场 / 最强证据 / 独有洞察 |
+| 2 | 矛盾图谱 | 冲突对、最强 / 最弱证据、化解关键、共识、盲区 |
+| 3 | 综合简报 | 一段话总结 + 5 关键发现（带可靠性）+ 隐藏关联 + 行动建议 |
+| 4 | 同行评审自检 | 5 发现逐个打分、最没把握项、缺的第 6 视角、教授评分 |
+| 5 | 资源筛选 | 5 个真实资源（为何强 / 怎么用 / 花多久）+ 被高估的坑 + 一周路径 |
+| 6 | 学习阶梯 | 5 级难度，每级 8 要素（该懂什么 / 掌握长相 / 练习 / 常见错 / 自测题） |
+| 7 | 2 小时核心 20% | 核心 20% 概念 + 10 次课 + 每课复习题 + 最终小项目 |
+| 8 | 考到崩溃 | 题库：10 题分级 + 参考答案 + 评分标准 + 5 道终极挑战 |
+| 9 | 费曼循环 | 分层费曼讲解：大白话讲透 + 拆解困惑点 + 一句话精确定义 |
+| 10 | 一页速查表 | 一句定义 + 要点 + 真实例子 + 易错点 + 上场清单 + 快问快答 |
+
+### 关键设计
+
+- **开场只问两问**（当前水平 + 目标深度、角色 / 使用场景），凝成一句「学习画像」贯穿全程；之后**全自动零打断**。
+- **按需真实联网**：第 1 步（五视角取证）与第 5 步（真实资源筛选）通过仓库的 `web-access` skill 联网检索，证据与资源必须真实可溯源、非虚构；其余步靠模型推理做教学结构化。
+- **每步三栏语义**：HTML 侧边栏 12 项（总览 + 十步 + 收尾闭环），每步展示【输入 = 提示词 / 输出 = 原始产物 / 学习结果 = 提炼结论】，三者互不重复。
+- **交付形态**：当前工作目录下一个自包含的 `<主题>-十步学习.html`（不另存 markdown）。
+
+**触发方式**：
+
+```
+用十步学习法学 X
+帮我系统学一下 X / 十倍速学 X
+用 STORM 学 X
+把 X 从零学到能和专业人士对谈
+给我做一份 X 的完整学习资料 / 学习闭环 / 学习 HTML
+```
+
+**不适用**：只是问一个具体事实 / 一句话就能答的问题（直接回答即可）；要做的是 PPT / 竞品报告 / 正式文档等特定产物（交给对应 skill）。
+
+详细说明见 [SKILL.md](./plugins/ten-step-learning/skills/ten-step-learning/SKILL.md)。
+
+> 前置依赖：联网检索经仓库 `web-access` skill 完成（本仓库约定：所有联网操作必须走 web-access），需一并具备。
+
+---
+
 ## 安装
 
 <a id="安装"></a>
@@ -120,6 +174,7 @@
 /plugin marketplace add idiotLeoLYJ/Daliu-Awesome-Skills
 /plugin install qima@daliu-awesome-skills
 /plugin install skill-creator-cn@daliu-awesome-skills
+/plugin install ten-step-learning@daliu-awesome-skills
 /reload-plugins
 ```
 
@@ -132,6 +187,7 @@ curl -fsSL https://raw.githubusercontent.com/idiotLeoLYJ/Daliu-Awesome-Skills/ma
 # 仅安装指定套件
 curl -fsSL .../install.sh | bash -s -- --plugin qima
 curl -fsSL .../install.sh | bash -s -- --claude --plugin skill-creator-cn
+curl -fsSL .../install.sh | bash -s -- --plugin ten-step-learning
 ```
 
 `--plugin qima` 会自动展开安装其内含的 6 个 skill；平台参数 `--claude / --codex / --openclaw / --all` 缺省时按本机已安装的 agent 自动决定。
@@ -151,9 +207,12 @@ Daliu-Awesome-Skills/
 │   │   ├── .claude-plugin/plugin.json
 │   │   └── skills/{vibe-idea, vibe-interaction, vibe-architecture,
 │   │               vibe-design, vibe-prototype, vibe-implement}/
-│   └── skill-creator-cn/               # 单 skill 套件
+│   ├── skill-creator-cn/               # 单 skill 套件
+│   │   ├── .claude-plugin/plugin.json
+│   │   └── skills/skill-creator-cn/
+│   └── ten-step-learning/              # 单 skill 套件 · 十步学习法
 │       ├── .claude-plugin/plugin.json
-│       └── skills/skill-creator-cn/
+│       └── skills/ten-step-learning/   # SKILL.md + assets/ + references/
 └── README.md
 ```
 

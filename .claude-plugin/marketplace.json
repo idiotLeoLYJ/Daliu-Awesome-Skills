@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Daliu 的 skill 市场——中文优先的 Claude Code / Codex / OpenClaw skill 集合。",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "plugins": [
     {
@@ -21,6 +21,15 @@
       "name": "qima",
       "source": "./plugins/qima",
       "description": "齐码 · 专用于 Vibe Coding 的六步流水线套件（idea → interaction → architecture → design → prototype → implement）。核心是对齐：每个 skill 的入口必定是上一个 skill 的产物，逐环确定式交接，把想法推进到高级审美、能跑且实现=设计的产品。6 个 skill 需整套安装。",
+      "version": "1.0.0",
+      "author": {
+        "name": "Daliu"
+      }
+    },
+    {
+      "name": "ten-step-learning",
+      "source": "./plugins/ten-step-learning",
+      "description": "大刘 · 十步学习法：把「五视角 STORM × 费曼闭环」固化成端到端学习流水线——只给一个主题，自动跑完十步（五视角 STORM → 矛盾图谱 → 综合简报 → 同行评审 → 资源筛选 → 学习阶梯 → 2 小时核心 20% → 考到崩溃 → 费曼循环 → 一页速查表），产出一个 DESIGN 合规的单文件学习 HTML。灵魂是闭环 + 逐环交接。单 skill 套件。",
       "version": "1.0.0",
       "author": {
         "name": "Daliu"
