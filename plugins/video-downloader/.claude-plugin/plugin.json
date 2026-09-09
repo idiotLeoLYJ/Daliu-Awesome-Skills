@@ -1,0 +1,9 @@
+{
+  "name": "video-downloader",
+  "displayName": "视频下载 · video-downloader",
+  "version": "1.0.0",
+  "description": "按分享链接下载抖音、快手、小红书、B站视频。基于 yt-dlp，可从浏览器自动读取登录 cookie，无需手动找 cookie。单 skill 套件。",
+  "author": {
+    "name": "Daliu"
+  }
+}

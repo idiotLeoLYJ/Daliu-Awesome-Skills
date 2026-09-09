@@ -6,10 +6,10 @@
 
 <br clear="left">
 
-覆盖 Vibe Coding 产品开发、skill 创作与深度学习三类工作。所有 skill 采用标准 `SKILL.md` 格式，同一份内容在 Claude Code、Codex、OpenClaw 三个平台通用，遵循 [Agent Skills](https://agentskills.io) 开放标准。
+覆盖 Vibe Coding 产品开发、skill 创作、深度学习与实用工具四类工作。所有 skill 采用标准 `SKILL.md` 格式，同一份内容在 Claude Code、Codex、OpenClaw 三个平台通用，遵循 [Agent Skills](https://agentskills.io) 开放标准。
 
 ![platforms](https://img.shields.io/badge/Claude_Code_·_Codex_·_OpenClaw-supported-2ea44f?style=flat-square)
-![skills](https://img.shields.io/badge/skills-8-informational?style=flat-square)
+![skills](https://img.shields.io/badge/skills-9-informational?style=flat-square)
 ![lang](https://img.shields.io/badge/中文优先-blue?style=flat-square)
 ![standard](https://img.shields.io/badge/Agent_Skills-standard-8957e5?style=flat-square)
 
@@ -22,6 +22,7 @@
 | [**十步学习法 · ten-step-learning**](#ten-step-learning) | 五视角 STORM × 费曼闭环的端到端学习流水线，只给一个主题，产出可留存的单文件学习 HTML | 1 |
 | [**齐码 · qima**](#qima) | 专用于 Vibe Coding，接管从想法到「高级审美、能跑的产品」的整条链路 | 6 |
 | [**skill-creator-cn**](#skill-creator-cn) | 引导式 skill 创作工具，覆盖创建、改进、验证、安装全流程 | 1 |
+| [**视频下载 · video-downloader**](#video-downloader) | 按分享链接下载抖音 / 快手 / 小红书 / B站视频，支持从浏览器读取登录 cookie | 1 |
 
 安装方式见「[安装](#安装)」，各套件触发词见对应章节。
 
@@ -164,6 +165,39 @@
 
 ---
 
+## 视频下载 · video-downloader
+
+<a id="video-downloader"></a>
+
+注意：该Skill来源于https://skillhub.cn/skills/user_75d9d007/download-video-v2，仅做学习研究用，无任何商业目的。
+
+按分享链接把抖音、快手、小红书、B站视频存到本地。基于 `yt-dlp`，公开视频通常可直接下；遇到反爬或需要登录时，从已登录的浏览器自动读取 cookie，不必再手动找 cookie 文件。
+
+支持的链接形态：
+
+| 平台 | 链接示例 |
+|---|---|
+| 抖音 | `v.douyin.com` / `www.douyin.com` |
+| 快手 | `v.kuaishou.com` / `www.kuaishou.com` |
+| 小红书 | `xhslink.com` / `www.xiaohongshu.com` |
+| 哔哩哔哩 | `www.bilibili.com/video/BVxxxx` / `b23.tv` |
+
+短链或完整链接均可，分享文案里夹着 URL 也能识别。默认输出到 `./downloads`。
+
+**触发方式**：
+
+```
+下载这个视频
+帮我保存这个抖音 / 快手 / 小红书 / B站链接
+把这个视频存到本地
+```
+
+详细用法见 [SKILL.md](./plugins/video-downloader/skills/video-downloader/SKILL.md)。
+
+> 前置依赖：Python 3，并在 skill 目录执行 `pip install -r requirements.txt`（`yt-dlp`、`requests`、`curl_cffi`、`imageio-ffmpeg`）。使用 `--cookies-from-browser` 时请先关闭对应浏览器，避免 cookie 数据库被锁定。
+
+---
+
 ## 安装
 
 <a id="安装"></a>
@@ -175,6 +209,7 @@
 /plugin install ten-step-learning@daliu-awesome-skills
 /plugin install qima@daliu-awesome-skills
 /plugin install skill-creator-cn@daliu-awesome-skills
+/plugin install video-downloader@daliu-awesome-skills
 /reload-plugins
 ```
 
@@ -188,6 +223,7 @@ curl -fsSL https://raw.githubusercontent.com/idiotLeoLYJ/Daliu-Awesome-Skills/ma
 curl -fsSL .../install.sh | bash -s -- --plugin ten-step-learning
 curl -fsSL .../install.sh | bash -s -- --plugin qima
 curl -fsSL .../install.sh | bash -s -- --claude --plugin skill-creator-cn
+curl -fsSL .../install.sh | bash -s -- --plugin video-downloader
 ```
 
 `--plugin qima` 会自动展开安装其内含的 6 个 skill；平台参数 `--claude / --codex / --openclaw / --all` 缺省时按本机已安装的 agent 自动决定。
@@ -210,9 +246,12 @@ Daliu-Awesome-Skills/
 │   ├── skill-creator-cn/               # 单 skill 套件
 │   │   ├── .claude-plugin/plugin.json
 │   │   └── skills/skill-creator-cn/
-│   └── ten-step-learning/              # 单 skill 套件 · 十步学习法
+│   ├── ten-step-learning/              # 单 skill 套件 · 十步学习法
+│   │   ├── .claude-plugin/plugin.json
+│   │   └── skills/ten-step-learning/   # SKILL.md + assets/ + references/
+│   └── video-downloader/               # 单 skill 套件 · 抖音/快手/小红书/B站下载
 │       ├── .claude-plugin/plugin.json
-│       └── skills/ten-step-learning/   # SKILL.md + assets/ + references/
+│       └── skills/video-downloader/    # SKILL.md + downloader.py + requirements.txt
 └── README.md
 ```
 
@@ -224,5 +263,6 @@ Daliu-Awesome-Skills/
 
 - **skill-creator-cn** — [Apache-2.0](./plugins/skill-creator-cn/skills/skill-creator-cn/LICENSE.txt)，基于 Anthropic 官方 skill-creator 增强。
 - **齐码 · qima（Vibe Coding 流水线）** — 随本仓库开源。
+- **十步学习法 · ten-step-learning**、**视频下载 · video-downloader** — 随本仓库开源。
 
 问题与建议欢迎通过 Issue / Discussion 反馈。

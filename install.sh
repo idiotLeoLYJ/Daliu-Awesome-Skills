@@ -6,11 +6,12 @@
 #   ./install.sh --all                       # 所有 agent + 所有 skill
 #   ./install.sh --plugin qima               # 只装 Vibe Coding 流水线（6 个 skill）
 #   ./install.sh --claude --plugin skill-creator-cn
+#   ./install.sh --plugin video-downloader
 #
 # 平台参数（可组合，缺省时自动检测已安装的 claude / codex / openclaw）：
 #   --claude   --codex   --openclaw   --all
 # 套件参数（可多次；缺省 = 全部）：
-#   --plugin <名字>   其中 <名字> ∈ { qima, skill-creator-cn, ten-step-learning, all }
+#   --plugin <名字>   其中 <名字> ∈ { qima, skill-creator-cn, ten-step-learning, video-downloader, all }
 set -euo pipefail
 
 REPO_URL="https://github.com/idiotLeoLYJ/Daliu-Awesome-Skills.git"
