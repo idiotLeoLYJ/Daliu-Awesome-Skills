@@ -1,0 +1,4 @@
+interface:
+  display_name: "WorkBuddy 积分托管"
+  short_description: "查询 WorkBuddy 积分、签到和旅行奖励，按需管理本机自动领取与通知"
+  default_prompt: "使用 $workbuddy-credits 查询我的 WorkBuddy 积分余额、签到与旅行状态。"

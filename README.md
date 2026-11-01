@@ -9,7 +9,7 @@
 覆盖 Vibe Coding 产品开发、skill 创作、深度学习与实用工具四类工作。所有 skill 采用标准 `SKILL.md` 格式，同一份内容在 Claude Code、Codex、OpenClaw 三个平台通用，遵循 [Agent Skills](https://agentskills.io) 开放标准。
 
 ![platforms](https://img.shields.io/badge/Claude_Code_·_Codex_·_OpenClaw-supported-2ea44f?style=flat-square)
-![skills](https://img.shields.io/badge/skills-9-informational?style=flat-square)
+![skills](https://img.shields.io/badge/skills-10-informational?style=flat-square)
 ![lang](https://img.shields.io/badge/中文优先-blue?style=flat-square)
 ![standard](https://img.shields.io/badge/Agent_Skills-standard-8957e5?style=flat-square)
 
@@ -23,6 +23,7 @@
 | [**齐码 · qima**](#qima) | 专用于 Vibe Coding，接管从想法到「高级审美、能跑的产品」的整条链路 | 6 |
 | [**skill-creator-cn**](#skill-creator-cn) | 引导式 skill 创作工具，覆盖创建、改进、验证、安装全流程 | 1 |
 | [**视频下载 · video-downloader**](#video-downloader) | 按分享链接下载抖音 / 快手 / 小红书 / B站视频，支持从浏览器读取登录 cookie | 1 |
+| [**WorkBuddy 积分托管 · workbuddy-credits**](#workbuddy-credits) | 查询积分、每日签到与 Buddy 旅行奖励，支持本机自动领取、可选通知和后台检查（beta） | 1 |
 
 安装方式见「[安装](#安装)」，各套件触发词见对应章节。
 
@@ -198,6 +199,40 @@
 
 ---
 
+## WorkBuddy 积分托管 · workbuddy-credits
+
+<a id="workbuddy-credits"></a>
+
+查询 WorkBuddy 积分，领取签到与旅行奖励，按需开启本机自动领取和结果通知。查询支持 JSON 与本地 HTML 报告。
+
+### 核心能力
+
+| 场景 | 行为 |
+|---|---|
+| 查积分与活动 | 查看可用余额、签到记录、成长概况与旅行状态，缺失字段标为未知 |
+| 手动领取 | 只签到、只处理旅行，或执行一轮签到与旅行领奖、派遣 |
+| 自动领取 | 默认每 30 分钟检查一次，支持 macOS LaunchAgent / Windows 当前用户计划任务 |
+| 后台管理 | 准备配置、检查运行状态、修复路径与运行副本、关闭自动领取 |
+| 可选通知 | 为领取结果配置企业微信、钉钉、飞书、邮件等渠道，默认关闭 |
+
+**触发方式**：
+
+```text
+WorkBuddy 还剩多少积分，只查询不要领取
+帮我签到并领取 Buddy 旅行奖励
+帮我开启自动领取积分，每 30 分钟检查一次
+检查后台为什么没运行
+关闭 WorkBuddy 自动领取
+```
+
+详细说明见 [SKILL.md](./plugins/workbuddy-credits/skills/workbuddy-credits/SKILL.md)，首次授权与排障见 [本地使用说明](./plugins/workbuddy-credits/skills/workbuddy-credits/references/usage.md)。
+
+> 前置依赖：Python 3.10+，基础功能仅用标准库。使用加密登录态还需本人已有的密钥，以及 Node.js 或 Python `cryptography`。授权、配置与日志默认保存在 `~/.workbuddy/credits-autopilot`，不写入 skill 包。Linux 可手动执行，内置系统调度仅支持 macOS / Windows；后台运行需电脑开机、清醒、联网且用户已登录。
+
+> 当前为 **0.1.0 beta**。安装后先执行 `doctor`；启用后台后用 `service status` 检查实际运行结果。接口异常见 [接口排障](./plugins/workbuddy-credits/skills/workbuddy-credits/references/protocol.md)。
+
+---
+
 ## 安装
 
 <a id="安装"></a>
@@ -210,6 +245,7 @@
 /plugin install qima@daliu-awesome-skills
 /plugin install skill-creator-cn@daliu-awesome-skills
 /plugin install video-downloader@daliu-awesome-skills
+/plugin install workbuddy-credits@daliu-awesome-skills
 /reload-plugins
 ```
 
@@ -224,6 +260,7 @@ curl -fsSL .../install.sh | bash -s -- --plugin ten-step-learning
 curl -fsSL .../install.sh | bash -s -- --plugin qima
 curl -fsSL .../install.sh | bash -s -- --claude --plugin skill-creator-cn
 curl -fsSL .../install.sh | bash -s -- --plugin video-downloader
+curl -fsSL .../install.sh | bash -s -- --plugin workbuddy-credits
 ```
 
 `--plugin qima` 会自动展开安装其内含的 6 个 skill；平台参数 `--claude / --codex / --openclaw / --all` 缺省时按本机已安装的 agent 自动决定。
@@ -249,9 +286,12 @@ Daliu-Awesome-Skills/
 │   ├── ten-step-learning/              # 单 skill 套件 · 十步学习法
 │   │   ├── .claude-plugin/plugin.json
 │   │   └── skills/ten-step-learning/   # SKILL.md + assets/ + references/
-│   └── video-downloader/               # 单 skill 套件 · 抖音/快手/小红书/B站下载
+│   ├── video-downloader/               # 单 skill 套件 · 抖音/快手/小红书/B站下载
+│   │   ├── .claude-plugin/plugin.json
+│   │   └── skills/video-downloader/    # SKILL.md + downloader.py + requirements.txt
+│   └── workbuddy-credits/              # 单 skill 套件 · WorkBuddy 积分托管（beta）
 │       ├── .claude-plugin/plugin.json
-│       └── skills/video-downloader/    # SKILL.md + downloader.py + requirements.txt
+│       └── skills/workbuddy-credits/   # SKILL.md + scripts/ + references/ + agents/ + tests/
 └── README.md
 ```
 

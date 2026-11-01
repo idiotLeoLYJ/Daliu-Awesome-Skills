@@ -1,0 +1,9 @@
+{
+  "name": "workbuddy-credits",
+  "displayName": "WorkBuddy 积分托管 · workbuddy-credits",
+  "version": "0.1.0",
+  "description": "查询 WorkBuddy 积分、领取签到与旅行奖励，管理本机自动领取、结果通知和后台状态。",
+  "author": {
+    "name": "Daliu"
+  }
+}
